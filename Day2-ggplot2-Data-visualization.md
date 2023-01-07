@@ -176,7 +176,7 @@ A variable is numerical if it can take any of an infinite set of ordered values.
 **2.5 Visualizing relationships**  
 #> 两个变量之间关系的绘图方式  
 **2.5.1 A numerical and a categorical variable**   
-boxplot
+boxplot   
 #> 需要注意箱型图中的点、线的意义   
 `ggplot(penguins,aes(x = species, y = body_mass_g)) + geom_boxplot()`   
 ![image](https://user-images.githubusercontent.com/120448436/211140390-cd854a46-f1d5-4152-9d6f-d1a7034756d9.png)   
