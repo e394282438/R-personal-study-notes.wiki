@@ -7,7 +7,9 @@ update regularly
 [RStudio](https://posit.co/download/rstudio-desktop/)  
 Install RStudio in the same location with R, the path of R cannot contain non-English characters  
 update regularly  
-**3.The tidyverse**  
+**3.RTools**  
+[RTools_tsinghua mirrors](https://mirrors.tuna.tsinghua.edu.cn/CRAN/)  
+**4.The tidyverse**  
 Install  
 `install.packages("tidyverse")`  
 Library  
@@ -23,6 +25,6 @@ Library
 
 Check updates and install by running  
 `tidyverse_update()`  
-**4.Other packages**  
+**5.Other packages**  
 These are data on world development, baseball, airline flights, and body measurements of penguins that we'll use to illusterate key data science ideas.  
 `install.packages(c("gapminder", "Lahman", "nycflights13", "palmerpenguins", "wakefield"))`
