@@ -191,11 +191,74 @@ boxplot
 Note the terminology we have used here:   
 We map variables to aesthetics if we want the visual attribute represented by that aesthetic to vary based on the values of that variable.   
 Otherwise, we set the value of an aesthetic.   
-#> 这里没完全看懂    
-**2.5.2 Two categorical variables**   
-
-
-
-
+#> 这里没完全看懂     
+**2.5.2 Two categorical variables**    
+#> 两个分类变量也可以用分段条形图来描述。但是需要线将数据按x变量和堆叠的fill变量进行划分。   
+`ggplot(penguins, aes(x = island, fill = species)) + geom_bar()`   
+![image](https://user-images.githubusercontent.com/120448436/211141500-0ca09960-3fa6-4509-87fb-47d8fb24b6c8.png)    
+`ggplot(penguins, aes(x = island, fill = species)) + geom_bar(position = "fill")` 
+#> 注意`position = "fill" `的应用
+![image](https://user-images.githubusercontent.com/120448436/211141534-5f8e2ff3-75a9-4b9e-84a6-f3ec177b1c74.png)   
+**2.5.3 Two numerical variables**   
+geom_point()
+#> 散点图geom_point()和平滑曲线geom_smooth()，散点图可能是最常用的可视化两个变量关系的图   
+**2.5.4 Three or more variables**   
+#> 向两个变量的图中增加第三个变量的方法：颜色，形状   
+`ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) + geom_point(aes(color = species, shape = island))`    
+![image](https://user-images.githubusercontent.com/120448436/211141755-874e04f2-35c9-466f-a5ef-6a90cba3aac5.png)    
+#> 然而，在图中添加太多映射会使图片混乱且难以理解。另一种分类变量特别有用的方法是将图拆分为分面，每个分面显示一个数据子集的子图。   
+To facet your plot by a single variable, use [facet_wrap()](https://ggplot2.tidyverse.org/reference/facet_wrap.html). The first argument of [facet_wrap()](https://ggplot2.tidyverse.org/reference/facet_wrap.html) is a formula[2](https://r4ds.hadley.nz/data-visualize.html#fn2), which you create with ~ followed by a variable name. The variable that you pass to [facet_wrap()](https://ggplot2.tidyverse.org/reference/facet_wrap.html) should be categorical.   
+#> 使用`facet_wrap()`函数，使用~和变量名称创建该函数，该变量应该是分类变量   
+`ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) + geom_point(aes(color = species, shape = species)) + facet_wrap(~island)`   
+![image](https://user-images.githubusercontent.com/120448436/211142053-cd48aee7-258f-4042-b1e8-e672d9b3fa0d.png)   
+**2.5.5 Exercises**      
+1. `?mpg`：   
+#> 可以通过绘图时的一些warning提醒来区分离散值和连续值，如`size` 参数不推荐使用离散值去定义，就会有提醒  
+categorical：manufacturer, model, trans, drv, fl, class   
+continuous： year, cty, hwy, displ, cyl   
+`ggplot(mpg, aes(x = hwy, y = displ)) + geom_point(mapping = aes(size = model))`   
+#> Warning message:   
+#> Using size for a discrete variable is not advised.    
+2.   
+`ggplot(mpg, aes(x = hwy, y = displ)) + geom_point()`     
+![image](https://user-images.githubusercontent.com/120448436/211142433-eb5e2ca4-72dc-4e4b-b69f-8cbff143d9ab.png)     
+`ggplot(mpg, aes(x = hwy, y = displ)) + geom_point(mapping = aes(color = class))`    
+![image](https://user-images.githubusercontent.com/120448436/211142530-f0afeecc-ed38-40f7-9f12-89d858fec079.png)     
+`ggplot(mpg, aes(x = hwy, y = displ)) + geom_point(mapping = aes(size = cyl))`    
+![image](https://user-images.githubusercontent.com/120448436/211142825-c5282358-559b-4484-ab27-24330f5ddd25.png)    
+`ggplot(mpg, aes(x = hwy, y = displ)) + geom_point(mapping = aes(color = class, size = cyl))`    
+![image](https://user-images.githubusercontent.com/120448436/211142878-3175b337-ee0a-4b85-a1a1-5d530f345db2.png)     
+`ggplot(mpg, aes(x = hwy, y = displ)) + geom_point(mapping = aes(color = class, size = cyl,shape = fl))`   
+![image](https://user-images.githubusercontent.com/120448436/211142905-0d5d7690-bf6f-4af9-8da5-2d3b643147ae.png)    
+`ggplot(mpg, aes(x = hwy, y = displ)) + geom_point(mapping = aes(color = cty, size = cyl,shape = fl))`   
+![image](https://user-images.githubusercontent.com/120448436/211142995-4cbda1ef-9b49-4243-8fc3-8e04e5eee134.png)    
+#> 离散变量不建议使用`size`参数   
+3.
+#> 散点图里没有线宽`linewidth`这个参数    
+`ggplot(mpg, aes(x = hwy, y = displ)) + geom_point(mapping = aes(linewidth = class))`     
+#> Warning messages:    
+#> 1: In geom_point(mapping = aes(linewidth = class)) :   
+#>   Ignoring unknown aesthetics: linewidth    
+#> 2: Using linewidth for a discrete variable is not advised.    
+`ggplot(mpg, aes(x = hwy, y = displ)) + geom_point(mapping = aes(linewidth = cty))`   
+#> Warning message:    
+#> In geom_point(mapping = aes(linewidth = cty)) :     
+#>   Ignoring unknown aesthetics: linewidth     
+4. 
+`ggplot(mpg, aes(x = hwy, y = displ)) + geom_point(mapping = aes(color = fl, size = fl,shape = fl))`    
+![image](https://user-images.githubusercontent.com/120448436/211143284-4319640d-3ffa-43f5-acd1-f14a3efddd0d.png)    
+5.yes   
+`ggplot(penguins, aes(x = bill_depth_mm, y = bill_length_mm)) + geom_point(mapping = aes(color = species))`    
+![image](https://user-images.githubusercontent.com/120448436/211143376-119ffcba-53da-4c4b-9565-551770449ba0.png)    
+6.
+`ggplot(penguins, aes(x = bill_depth_mm, y = bill_length_mm, color = species,shape = species)) + geom_point() + labs(color = "Species", shape = "Species")`   
+#> 因为在使用`labs`定义图例时用的是"Species"，与变量名称"species"首字母大小写不同，统一变量名命名即可合并图例        
+![image](https://user-images.githubusercontent.com/120448436/211143552-f80e7fc5-66a0-41c8-a1ba-ccbdd51762a9.png)    
+**2.6 Saving your plots**     
+#> 使用`ggsave()`可将图像导出     
+`ggsave(filename = "my-plot.png")`      
+**2.6.1 Exercises**   
+1.geom_point   
+2.ggsave(filename = "my-plot.pdf")
 
 
